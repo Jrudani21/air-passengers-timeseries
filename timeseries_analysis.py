@@ -28,6 +28,13 @@ import pmdarima as pm          # pip install pmdarima
 import warnings
 warnings.filterwarnings("ignore")
 
+# Reproducibility: fixed seed for anything stochastic, and an output folder
+# that exists before the first savefig().
+SEED = 42
+np.random.seed(SEED)
+from pathlib import Path
+Path("figures").mkdir(exist_ok=True)
+
 # %% [markdown]
 # ## 1. Load Data
 
