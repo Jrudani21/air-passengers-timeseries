@@ -147,11 +147,11 @@ source("R/timeseries_analysis.R")
 
 ### Python
 ```bash
-pip install pandas numpy matplotlib statsmodels pmdarima prophet
+pip install -r requirements.txt
 python Python/timeseries_analysis.py
 ```
 
-> **Note:** `prophet` can be slow to install. If you skip it, comment out Section 10 in the Python script — the rest runs fine without it.
+> **Note:** `prophet` can be slow to install. If you skip it, drop `prophet` from requirements.txt and comment out Section 10 in the Python script — the rest runs fine without it.
 
 ---
 ## What I'd Do Next
