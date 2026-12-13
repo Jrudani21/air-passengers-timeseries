@@ -15,6 +15,8 @@ library(tidyverse)
 library(forecast)    # auto.arima(), forecast(), ggseasonplot()
 library(tseries)     # adf.test(), kpss.test()
 library(ggplot2)
+set.seed(42)  # reproducibility: fixed seed for anything stochastic
+dir.create("figures", showWarnings = FALSE)
 
 # ── 1. Load Data ─────────────────────────────────────────────
 data("AirPassengers")   # built-in R dataset
@@ -223,3 +225,6 @@ cat(sprintf("AIC  = %.2f\n", arima_model$aic))
 cat(sprintf("Test MAPE = %.2f%%  (passenger scale, hold-out 1959-1960)\n", mape_orig))
 cat("Ljung-Box p > 0.05 → white noise residuals ✓\n")
 cat("Seasonal peaks: July–August every year ✓\n")
+
+# Record the exact R and package versions used for this run.
+writeLines(capture.output(sessionInfo()), "R_session_info.txt")
